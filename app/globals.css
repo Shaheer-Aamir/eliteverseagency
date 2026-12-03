@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0a0a0a;
+  --color-ink-2: #141414;
+  --color-paper: #f3f2ee;
+  --color-lime: #c6ff1a;
+  --color-mute: #8c8c86;
+
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ping-soft {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Subtle grid texture used behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 70% at 68% 42%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 68% 42%, #000 0%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-ping-soft {
+    animation: none !important;
+  }
+}
+
+/* Dashed line that flows along a path, used in the automation card on hover */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.flow-line {
+  stroke-dasharray: 6 6;
+}
+.group:hover .flow-line {
+  animation: dash-flow 0.8s linear infinite;
+}
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .flow-line,
+  .caret {
+    animation: none !important;
+  }
+}
+
+/* Client logo marquee */
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-marquee-slow {
+  animation: marquee 60s linear infinite;
+}
+.animate-marquee-rev {
+  animation: marquee-reverse 70s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-rev {
+    animation: none !important;
+  }
+}
