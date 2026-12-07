@@ -35,7 +35,7 @@ export default function ProjectCard({
       type="button"
       onClick={onOpen}
       aria-label={`View project: ${project.name}`}
-      className="group block w-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2 text-left transition-colors duration-300 hover:border-lime/70"
+      className="group block w-full overflow-hidden rounded-[28px] border border-white/10 bg-ink-2 text-left transition-colors duration-300 hover:border-accent/70"
     >
       <div className="relative aspect-video overflow-hidden bg-black">
         <video
@@ -60,10 +60,10 @@ export default function ProjectCard({
         </div>
 
         <span className="flex shrink-0 items-center gap-1.5">
-          <span className="rounded-full bg-lime px-5 py-3 text-sm font-bold text-black transition-colors group-hover:bg-paper">
+          <span className="rounded-full bg-accent px-5 py-3 text-sm font-bold text-black transition-colors group-hover:bg-paper">
             View project
           </span>
-          <span className="grid size-11 place-items-center rounded-full border border-white/25 text-paper transition-colors group-hover:border-lime group-hover:text-lime">
+          <span className="grid size-11 place-items-center rounded-full border border-white/25 text-paper transition-colors group-hover:border-accent group-hover:text-accent">
             <svg
               viewBox="0 0 24 24"
               className="size-4 transition-transform duration-300 group-hover:-rotate-45"

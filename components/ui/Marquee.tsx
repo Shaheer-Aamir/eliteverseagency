@@ -24,7 +24,7 @@ export default function Marquee() {
   );
 
   return (
-    <div className="overflow-hidden bg-lime py-4 text-black">
+    <div className="overflow-hidden bg-accent py-4 text-black">
       <div className="flex w-max animate-marquee">
         {row(false)}
         {row(true)}

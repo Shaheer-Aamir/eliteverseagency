@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, site } from "@/data/content";
 import PillButton from "@/components/ui/PillButton";
@@ -37,11 +38,17 @@ export default function Navbar() {
         >
           <a
             href="#hero"
-            className="font-display text-3xl leading-none text-paper"
+            className="flex items-center gap-2.5"
             aria-label={`${site.name}, back to top`}
           >
-            {site.initials}
-            <span className="text-lime">.</span>
+            <Image
+              src="/logo.png"
+              alt=""
+              width={958}
+              height={406}
+              priority
+              className="h-9 w-auto md:h-11"
+            />
           </a>
 
           <ul className="hidden items-center gap-9 md:flex">
@@ -49,7 +56,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-semibold text-paper/80 transition-colors hover:text-lime"
+                  className="text-sm font-semibold text-paper/80 transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -58,7 +65,7 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden md:block">
-            <PillButton href="#contact">Let&apos;s talk</PillButton>
+            <PillButton href="#contact">Become a Client</PillButton>
           </div>
 
           <button
@@ -102,7 +109,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="font-display text-6xl uppercase leading-[1.05] text-paper active:text-lime"
+                    className="font-display text-6xl uppercase leading-[1.05] text-paper active:text-accent"
                   >
                     {link.label}
                   </a>
@@ -110,7 +117,7 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="mt-10">
-              <PillButton href="#contact" onClick={() => setOpen(false)}>Let&apos;s talk</PillButton>
+              <PillButton href="#contact" onClick={() => setOpen(false)}>Become a Client</PillButton>
             </div>
           </motion.div>
         )}

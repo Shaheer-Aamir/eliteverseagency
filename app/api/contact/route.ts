@@ -47,9 +47,9 @@ export async function POST(req: Request) {
     );
   }
 
-  const to = process.env.CONTACT_TO_EMAIL || "shaheeraamir.me@gmail.com";
+  const to = process.env.CONTACT_TO_EMAIL || "eliteverseagency@gmail.com";
   const from =
-    process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL || "Elite Verse Agency <onboarding@resend.dev>";
 
   const text = [
     `Name: ${name}`,
@@ -62,12 +62,12 @@ export async function POST(req: Request) {
 
   const html = `
     <div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;color:#111">
-      <h2 style="margin:0 0 12px">New message from your portfolio</h2>
+      <h2 style="margin:0 0 12px">New enquiry from your website</h2>
       <p><b>Name:</b> ${escapeHtml(name)}<br/>
       <b>Email:</b> ${escapeHtml(email)}<br/>
       <b>Looking for:</b> ${escapeHtml(intent)}<br/>
       <b>Timeline:</b> ${escapeHtml(timeline)}</p>
-      <p style="white-space:pre-wrap;border-left:3px solid #c6ff1a;padding-left:12px">${escapeHtml(message)}</p>
+      <p style="white-space:pre-wrap;border-left:3px solid #fbb02e;padding-left:12px">${escapeHtml(message)}</p>
     </div>`;
 
   try {
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
         from,
         to: [to],
         reply_to: email,
-        subject: `Portfolio: ${name} (${intent})`,
+        subject: `Website enquiry: ${name} (${intent})`,
         text,
         html,
       }),

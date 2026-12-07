@@ -2,24 +2,24 @@
 // Edit this file to change copy without touching any component.
 
 export const site = {
-  name: "Shaheer Aamir",
-  firstName: "Shaheer",
-  lastName: "Aamir",
-  initials: "SA",
-  role: "Software Developer & Entrepreneur",
-  availability: "Available for remote roles worldwide",
-  description:
-    "I build custom software, websites and AI automations, and help businesses grow through smarter workflows and business development. 5+ years in, now open to remote roles worldwide.",
-  email: "shaheeraamir.me@gmail.com",
-  url: "https://your-domain.com", // TODO: replace once you have a domain (or set NEXT_PUBLIC_SITE_URL)
-  seoTitle: "Shaheer Aamir | Software Development, Web Design & AI",
+  name: "Elite Verse Agency",
+  firstName: "Elite",
+  lastName: "Verse",
+  initials: "EV",
+  tagline: "Software, web design, AI and growth",
+  availability: "Now booking new projects",
+  email: "eliteverseagency@gmail.com",
+  address: "TechnoLab, DHA Phase1, Islamabad Pakistan",
+  mapUrl:
+    "https://www.google.com/maps/search/33.528872,+73.108083?entry=tts&g_ep=EgoyMDI2MDIwNC4wIPu8ASoASAFQAw%3D%3D&skid=b73c8fd5-60a6-4b45-9f10-b0f3cc08fb1e",
+  url: "https://your-domain.com",
+  seoTitle: "Elite Verse Agency | Software, Web Design, AI & Growth",
   seoDescription:
-    "Shaheer Aamir is a software developer and founder building custom software, websites, AI automations and workflows, and helping businesses grow. Open to remote roles.",
+    "Elite Verse Agency builds custom software, high-converting websites and AI automations, and runs the outreach that fills your pipeline. It's our business to grow yours.",
 };
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Process", href: "#process" },
@@ -27,10 +27,9 @@ export const navLinks = [
 ];
 
 export const socials = [
-  { label: "Instagram", short: "IG", href: "https://www.instagram.com/shaheer_scales/" },
-  { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/in/shaheer-aamir/" },
-  { label: "GitHub", short: "GH", href: "https://github.com/Shaheer-Aamir" },
-  { label: "WhatsApp", short: "WA", href: "https://wa.me/923258321735" },
+  { label: "Instagram", short: "IG", href: "https://www.instagram.com/eliteverseagency/" },
+  { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/company/elite-verse-agency/" },
+  { label: "Facebook", short: "FB", href: "https://www.facebook.com/people/Elite-Verse-Agency/61562747960704/" },
 ];
 
 export const marqueeItems = [
@@ -42,50 +41,37 @@ export const marqueeItems = [
   "Growth Strategy",
 ];
 
-export const badgeText = "SOFTWARE • WEB DESIGN • AI AUTOMATION • OPEN TO REMOTE • ";
+export const badgeText = "SOFTWARE • WEB DESIGN • AI AUTOMATION • GROWTH • ";
 
-// TODO: personalise this copy once your detailed document is shared.
 export const about = {
-  heading: "I build software, websites and automations that help businesses grow.",
-  lead: "I'm Shaheer Aamir, a software developer and entrepreneur from Pakistan. Over five years I've gone from building websites to building custom software, AI automations and the business systems that help clients win.",
+  heading: "A growth partner that builds, not just advises.",
+  lead: "Elite Verse is a full-service digital agency. We design and build the software, websites and automations, then run the outreach that brings your next customers.",
   blocks: [
     {
-      title: "Who I am",
-      text: "A developer who also runs a business. I handle the product, the build and the growth side, so nothing gets lost between roles.",
+      title: "Who we are",
+      text: "A tight team of developers, designers and marketers working directly with founders and business owners in the US, the UK and beyond.",
     },
     {
-      title: "My approach",
-      text: "Start with what the business needs, then build the simplest, fastest solution that gets it there. I care about speed, quality and clear communication.",
+      title: "How we work",
+      text: "One team from first call to launch. No hand-offs, no jargon, and updates you can actually follow.",
     },
     {
-      title: "What I do",
-      text: "Custom software and SaaS, web design, AI automations and workflows, and business development that brings clients their next customers.",
+      title: "What we do",
+      text: "Custom software and SaaS, web design, AI automations and workflows, and business development that keeps your pipeline full.",
     },
   ],
-  journeyTitle: "My journey",
+  journeyTitle: "How we work with you",
   journey: [
-    {
-      title: "The start",
-      text: "Began with web design, learning how great websites are planned, designed and built.",
-    },
-    {
-      title: "First clients",
-      text: "Moved from practice projects to real local businesses with real deadlines.",
-    },
-    {
-      title: "Going international",
-      text: "Started working with clients in the US and UK and learned to deliver across time zones.",
-    },
-    {
-      title: "Building the agency",
-      text: "Grew into software, AI automation and business development: building products and systems that help clients grow.",
-    },
+    { title: "Discover", text: "We learn your business, your customers and what growth means for you." },
+    { title: "Design", text: "A clear plan and a sharp design, agreed before we write a line of code." },
+    { title: "Build", text: "Fast, clean development with regular demos so nothing surprises you." },
+    { title: "Grow", text: "We launch, measure and keep improving, with outreach that brings in customers." },
   ],
 };
 
 // TODO: add or remove tools once your detailed document is shared.
 export const expertise = {
-  heading: "What I work with",
+  heading: "What we work with",
   intro:
     "Software, design, automation and growth, all under one roof.",
   groups: [
@@ -119,9 +105,9 @@ export const expertise = {
 
 // TODO: personalise these once your detailed document is shared.
 export const experience = {
-  heading: "What I offer",
+  heading: "What we offer",
   intro:
-    "Four years of working directly with local and international clients, from the first idea to a live product.",
+    "Years of working directly with local and international clients, from the first idea to a live product.",
   cards: {
     software: {
       title: "Software Development",
@@ -225,7 +211,7 @@ export const projects: Project[] = [
 ];
 
 export const process = {
-  heading: "My working process",
+  heading: "Our working process",
   intro:
     "A clear path from the first call to a live product, so you always know what happens next.",
   steps: [
@@ -236,7 +222,7 @@ export const process = {
     },
     {
       title: "Plan",
-      text: "I map out the features, tech stack, milestones and timeline, so you know what happens and when.",
+      text: "We map out the features, tech stack, milestones and timeline, so you know what happens and when.",
       output: "Roadmap and timeline",
     },
     {
@@ -260,7 +246,7 @@ export const process = {
 export const contact = {
   heading: "Let's build something great",
   intro:
-    "Hiring for a remote role or got a project in mind? Answer five quick questions and it lands straight in my inbox.",
+    "Got a project or a goal in mind? Answer five quick questions and it lands straight in our inbox.",
   steps: [
     {
       id: "name",
@@ -271,19 +257,19 @@ export const contact = {
     {
       id: "intent",
       kind: "choice",
-      question: "Nice to meet you, {name}. What brings you here?",
+      question: "Nice to meet you, {name}. What can we help you with?",
       options: [
-        "Hiring for a role",
-        "A project for my business",
-        "Collaboration or partnership",
-        "Just saying hi",
+        "A website or web app",
+        "Custom software or AI",
+        "Marketing and growth",
+        "Something else",
       ],
     },
     {
       id: "message",
       kind: "long",
-      question: "Tell me a bit more",
-      placeholder: "The role, the project, or whatever is on your mind...",
+      question: "Tell us a bit more",
+      placeholder: "Your project, your goals, or whatever is on your mind...",
     },
     {
       id: "timeline",
@@ -299,7 +285,7 @@ export const contact = {
     {
       id: "email",
       kind: "email",
-      question: "Last one. Where can I reach you?",
+      question: "Last one. Where can we reach you?",
       placeholder: "you@company.com",
     },
   ],
@@ -317,7 +303,7 @@ export type Client = {
 export const clientsSection = {
   heading: "Trusted by growing brands",
   intro:
-    "From startups to established companies, these are some of the teams I've built websites, software and systems for.",
+    "From startups to established companies, these are some of the teams we've built websites, software and systems for.",
 };
 
 // Logos live in /public/clients/<file>.png

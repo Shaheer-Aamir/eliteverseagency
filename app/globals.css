@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0a0a0a;
-  --color-ink-2: #141414;
-  --color-paper: #f3f2ee;
-  --color-lime: #c6ff1a;
-  --color-mute: #8c8c86;
+  --color-ink: #080e19;
+  --color-ink-2: #0d1626;
+  --color-paper: #f4f6fa;
+  --color-accent: #fbb02e;
+  --color-sky: #6f9be0;
+  --color-mute: #8d96a8;
 
   --font-display: var(--font-anton), "Impact", sans-serif;
   --font-body: var(--font-manrope), system-ui, sans-serif;
@@ -50,12 +51,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
+  background: var(--color-accent);
   color: #000;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lime);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -123,6 +124,34 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-slow,
   .animate-marquee-rev {
+    animation: none !important;
+  }
+}
+
+/* Always-on flowing dashes for the hero dashboard */
+.flow-live {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 0.9s linear infinite;
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+.animate-float-delay {
+  animation: float-y 6s ease-in-out -2.5s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-live,
+  .animate-float,
+  .animate-float-delay {
     animation: none !important;
   }
 }

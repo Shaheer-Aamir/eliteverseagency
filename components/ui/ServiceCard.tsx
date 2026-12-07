@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 
-// Dark card with a lime spotlight that follows the cursor.
+// Dark card with a accent spotlight that follows the cursor.
 // Children can react to hover through Tailwind's `group-hover:` classes.
 export default function ServiceCard({
   title,
@@ -35,14 +35,14 @@ export default function ServiceCard({
     <div
       ref={ref}
       onMouseMove={onMove}
-      className={`group relative overflow-hidden rounded-[28px] border border-white/10 bg-ink p-7 text-paper transition-colors duration-300 hover:border-lime/60 md:p-9 ${className}`}
+      className={`group relative overflow-hidden rounded-[28px] border border-white/10 bg-ink p-7 text-paper transition-colors duration-300 hover:border-accent/60 md:p-9 ${className}`}
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(198,255,26,0.16), transparent 65%)",
+            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(251,176,46,0.16), transparent 65%)",
         }}
       />
 
@@ -70,7 +70,7 @@ export default function ServiceCard({
             {tags.map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-white/20 px-3.5 py-1 text-xs font-semibold text-paper/80 transition-colors group-hover:border-lime/60 group-hover:text-lime"
+                className="rounded-full border border-white/20 px-3.5 py-1 text-xs font-semibold text-paper/80 transition-colors group-hover:border-accent/60 group-hover:text-accent"
               >
                 {t}
               </li>

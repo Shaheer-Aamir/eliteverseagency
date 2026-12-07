@@ -13,7 +13,7 @@ export default function Experience() {
   const c = experience.cards;
 
   return (
-    <section id="services" className="bg-paper text-black">
+    <section id="services" className="bg-paper text-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-16 md:py-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <MaskReveal className="md:col-span-8">
@@ -21,7 +21,7 @@ export default function Experience() {
               {experience.heading}
             </h2>
           </MaskReveal>
-          <p className="max-w-[36ch] text-lg leading-relaxed text-black/70 md:col-span-4 md:justify-self-end">
+          <p className="max-w-[36ch] text-lg leading-relaxed text-ink/70 md:col-span-4 md:justify-self-end">
             {experience.intro}
           </p>
         </div>

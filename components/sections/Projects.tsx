@@ -15,7 +15,7 @@ export default function Projects() {
       <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-16 md:py-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <MaskReveal className="md:col-span-8">
-            <h2 className="font-display text-[clamp(3.5rem,9.5vw,9.5rem)] uppercase leading-[0.9] text-lime">
+            <h2 className="font-display text-[clamp(3.5rem,9.5vw,9.5rem)] uppercase leading-[0.9] text-accent">
               {projectsSection.heading}
             </h2>
           </MaskReveal>

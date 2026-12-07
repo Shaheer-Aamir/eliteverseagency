@@ -3,7 +3,7 @@ import MaskReveal from "@/components/ui/MaskReveal";
 
 export default function About() {
   return (
-    <section id="about" className="bg-paper text-black">
+    <section id="about" className="bg-paper text-ink">
       <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-16 md:py-36">
         <MaskReveal>
           <h2 className="max-w-[16ch] font-display text-[clamp(3.5rem,9.5vw,9.5rem)] uppercase leading-[0.9]">
@@ -20,12 +20,12 @@ export default function About() {
             {about.blocks.map((block) => (
               <div
                 key={block.title}
-                className="grid gap-3 border-t border-black/20 py-7 md:grid-cols-[1fr_1.6fr] md:gap-10"
+                className="grid gap-3 border-t border-ink/15 py-7 md:grid-cols-[1fr_1.6fr] md:gap-10"
               >
                 <dt className="font-display text-3xl uppercase leading-none md:text-4xl">
                   {block.title}
                 </dt>
-                <dd className="max-w-[52ch] text-base leading-relaxed text-black/75">
+                <dd className="max-w-[52ch] text-base leading-relaxed text-ink/70">
                   {block.text}
                 </dd>
               </div>
@@ -41,15 +41,15 @@ export default function About() {
 
           <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-4 md:gap-8">
             {about.journey.map((step) => (
-              <li key={step.title} className="relative border-t-2 border-black pt-6">
+              <li key={step.title} className="relative border-t-2 border-ink pt-6">
                 <span
-                  className="absolute -top-[7px] left-0 size-3 rounded-full bg-lime ring-2 ring-black"
+                  className="absolute -top-[7px] left-0 size-3 rounded-full bg-accent ring-2 ring-ink"
                   aria-hidden
                 />
                 <h4 className="font-display text-2xl uppercase leading-none md:text-3xl">
                   {step.title}
                 </h4>
-                <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-black/75">
+                <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-ink/70">
                   {step.text}
                 </p>
               </li>
