@@ -53,7 +53,7 @@ export default function Marquee() {
   const reversed = [...marqueeItems].reverse();
   return (
     <div
-      className="relative h-[170px] overflow-hidden bg-ink md:h-[250px]"
+      className="relative h-[170px] overflow-hidden bg-surface md:h-[250px]"
       aria-label="What we do"
     >
       <Strip
