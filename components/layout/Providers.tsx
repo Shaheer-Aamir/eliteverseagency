@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import SmoothScroll from "./SmoothScroll";
 import CustomCursor from "./CustomCursor";
+import ChatBot from "./ChatBot";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <SmoothScroll />
       <CustomCursor />
       {children}
+      <ChatBot />
     </MotionConfig>
   );
 }

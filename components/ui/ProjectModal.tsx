@@ -50,7 +50,7 @@ export default function ProjectModal({
           type="button"
           onClick={onClose}
           aria-label="Close project"
-          className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-lime text-black transition-colors hover:bg-paper"
+          className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-accent text-black transition-colors hover:bg-paper"
         >
           <svg
             viewBox="0 0 24 24"
@@ -78,7 +78,7 @@ export default function ProjectModal({
 
         <div className="grid gap-8 p-6 md:grid-cols-12 md:gap-10 md:p-10">
           <div className="md:col-span-5">
-            <h3 className="font-display text-[clamp(1.9rem,3.2vw,3rem)] uppercase leading-[0.95] text-lime">
+            <h3 className="font-display text-[clamp(1.9rem,3.2vw,3rem)] uppercase leading-[0.95] text-accent">
               {project.name}
             </h3>
             <p className="mt-3 text-base font-semibold text-paper/80">

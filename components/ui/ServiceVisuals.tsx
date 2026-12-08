@@ -16,20 +16,20 @@ export function CodeVisual() {
       <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
         <span className="size-2.5 rounded-full bg-white/20" />
         <span className="size-2.5 rounded-full bg-white/20" />
-        <span className="size-2.5 rounded-full bg-lime" />
+        <span className="size-2.5 rounded-full bg-accent" />
       </div>
       <pre className="px-4 py-5 font-mono text-[12px] leading-7 md:text-[13px]">
         {codeLines.map((line, i) => (
           <div
             key={i}
-            className="-translate-x-2 opacity-25 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
+            className="-translate-x-2 opacity-25 transition-all duration-500 gh:translate-x-0 gh:opacity-100"
             style={{ transitionDelay: `${i * 90}ms` }}
           >
-            <span className="text-lime">{line.kw}</span>
+            <span className="text-accent">{line.kw}</span>
             <span className="text-paper/80">{line.rest}</span>
           </div>
         ))}
-        <span className="caret inline-block h-4 w-2 translate-y-0.5 bg-lime" />
+        <span className="caret inline-block h-4 w-2 translate-y-0.5 bg-accent" />
       </pre>
     </div>
   );
@@ -49,24 +49,24 @@ export function BrowserVisual() {
       </div>
       <div className="grid grid-cols-3 gap-2 p-3">
         <div
-          className={`${piece} col-span-3 h-12 -translate-y-3 rotate-[-3deg] rounded-lg bg-lime/40 group-hover:translate-y-0 group-hover:rotate-0 group-hover:bg-lime`}
+          className={`${piece} col-span-3 h-12 -translate-y-3 rotate-[-3deg] rounded-lg bg-accent/40 gh:translate-y-0 gh:rotate-0 gh:bg-accent`}
         />
         <div
-          className={`${piece} col-span-2 h-2.5 translate-x-4 rounded-full bg-white/25 delay-75 group-hover:translate-x-0`}
+          className={`${piece} col-span-2 h-2.5 translate-x-4 rounded-full bg-white/25 delay-75 gh:translate-x-0`}
         />
         <div
-          className={`${piece} col-start-1 col-span-1 h-2.5 -translate-x-3 rounded-full bg-white/15 delay-100 group-hover:translate-x-0`}
+          className={`${piece} col-start-1 col-span-1 h-2.5 -translate-x-3 rounded-full bg-white/15 delay-100 gh:translate-x-0`}
         />
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className={`${piece} h-12 rounded-lg border border-white/15 group-hover:border-lime/60 ${
+            className={`${piece} h-12 rounded-lg border border-white/15 gh:border-sky/70 ${
               i === 0
                 ? "translate-y-3 rotate-3"
                 : i === 1
                   ? "translate-y-5"
                   : "translate-y-2 -rotate-3"
-            } group-hover:translate-y-0 group-hover:rotate-0`}
+            } gh:translate-y-0 gh:rotate-0`}
             style={{ transitionDelay: `${150 + i * 80}ms` }}
           />
         ))}
@@ -82,38 +82,38 @@ export function FlowVisual() {
       <path
         className="flow-line"
         d="M50 80 H130"
-        stroke="rgba(243,242,238,0.35)"
+        stroke="rgba(244,246,250,0.35)"
         strokeWidth="2"
       />
       <path
         className="flow-line"
         d="M190 80 C 220 80, 220 40, 260 40"
-        stroke="rgba(243,242,238,0.35)"
+        stroke="#6f9be0"
         strokeWidth="2"
       />
       <path
         className="flow-line"
         d="M190 80 C 220 80, 220 120, 260 120"
-        stroke="rgba(243,242,238,0.35)"
+        stroke="#6f9be0"
         strokeWidth="2"
       />
-      <circle cx="40" cy="80" r="14" stroke="rgba(243,242,238,0.5)" strokeWidth="2" />
+      <circle cx="40" cy="80" r="14" stroke="rgba(244,246,250,0.5)" strokeWidth="2" />
       <circle
         cx="160"
         cy="80"
         r="26"
-        className="fill-lime/20 stroke-lime transition-all duration-500 group-hover:fill-lime"
+        className="fill-accent/20 stroke-accent transition-all duration-500 gh:fill-accent"
         strokeWidth="2"
       />
       <path
         d="M152 80 l6 6 l11 -12"
-        className="stroke-lime transition-colors duration-500 group-hover:stroke-black"
+        className="stroke-accent transition-colors duration-500 gh:stroke-black"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="272" cy="40" r="12" stroke="rgba(243,242,238,0.5)" strokeWidth="2" />
-      <circle cx="272" cy="120" r="12" stroke="rgba(243,242,238,0.5)" strokeWidth="2" />
+      <circle cx="272" cy="40" r="12" stroke="rgba(244,246,250,0.5)" strokeWidth="2" />
+      <circle cx="272" cy="120" r="12" stroke="rgba(244,246,250,0.5)" strokeWidth="2" />
     </svg>
   );
 }
@@ -135,8 +135,8 @@ export function PipelineVisual() {
           </span>
           <div className="h-3 flex-1 rounded-full bg-white/10">
             <div
-              className={`h-full w-[12%] rounded-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-[var(--w)] ${
-                i === rows.length - 1 ? "bg-lime" : "bg-paper/60"
+              className={`h-full w-[12%] rounded-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] gh:w-[var(--w)] ${
+                i === rows.length - 1 ? "bg-accent" : "bg-sky"
               }`}
               style={
                 {
@@ -152,7 +152,7 @@ export function PipelineVisual() {
   );
 }
 
-// A rising line that draws itself on hover, ending in a lime dot.
+// A rising line that draws itself on hover, ending in a accent dot.
 export function GrowthVisual() {
   return (
     <svg viewBox="0 0 320 160" className="size-full" fill="none" aria-hidden>
@@ -162,17 +162,17 @@ export function GrowthVisual() {
       <path
         d="M10 140 L70 112 L120 124 L180 76 L230 88 L300 24"
         pathLength={1}
-        stroke="#c6ff1a"
+        stroke="#fbb02e"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="[stroke-dasharray:1] [stroke-dashoffset:0.75] transition-[stroke-dashoffset] duration-[1200ms] ease-out group-hover:[stroke-dashoffset:0]"
+        className="[stroke-dasharray:1] [stroke-dashoffset:0.75] transition-[stroke-dashoffset] duration-[1200ms] ease-out gh:[stroke-dashoffset:0]"
       />
       <circle
         cx="300"
         cy="24"
         r="7"
-        className="fill-lime opacity-0 transition-opacity delay-1000 duration-300 group-hover:opacity-100"
+        className="fill-accent opacity-0 transition-opacity delay-1000 duration-300 gh:opacity-100"
       />
     </svg>
   );

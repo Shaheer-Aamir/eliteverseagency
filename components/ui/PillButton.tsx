@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "lime" | "ghost";
+  variant?: "accent" | "ghost";
   onClick?: () => void;
 };
 
@@ -29,13 +29,13 @@ function ArrowIcon() {
 export default function PillButton({
   href,
   children,
-  variant = "lime",
+  variant = "accent",
   onClick,
 }: Props) {
   const pill =
-    variant === "lime"
-      ? "bg-lime text-black hover:bg-paper"
-      : "border border-white/25 text-paper hover:border-lime hover:text-lime";
+    variant === "accent"
+      ? "bg-accent text-black hover:bg-paper"
+      : "border border-white/25 text-paper hover:border-accent hover:text-accent";
 
   return (
     <a
@@ -43,7 +43,7 @@ export default function PillButton({
       onClick={onClick}
       className="group inline-flex items-center gap-1.5"
     >
-      <span className="grid size-11 place-items-center rounded-full border border-white/25 text-paper transition-colors group-hover:border-lime group-hover:text-lime">
+      <span className="grid size-11 place-items-center rounded-full border border-white/25 text-paper transition-colors group-hover:border-accent group-hover:text-accent">
         <ArrowIcon />
       </span>
       <span

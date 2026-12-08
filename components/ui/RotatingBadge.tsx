@@ -28,7 +28,7 @@ export default function RotatingBadge({ className = "" }: { className?: string }
           </textPath>
         </text>
       </svg>
-      <div className="absolute inset-[26%] grid place-items-center rounded-full bg-lime font-display text-2xl text-black md:text-3xl">
+      <div className="absolute inset-[26%] grid place-items-center rounded-full bg-accent font-display text-2xl text-black md:text-3xl">
         {site.initials}
       </div>
     </div>

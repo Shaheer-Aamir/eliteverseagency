@@ -8,11 +8,21 @@ function Star() {
   );
 }
 
-// Lime strip under the hero. The list is rendered twice so the loop is seamless.
-export default function Marquee() {
+// One strip. The list is rendered twice so the loop is seamless.
+function Strip({
+  items,
+  className,
+  motion,
+  duration,
+}: {
+  items: string[];
+  className: string;
+  motion: "animate-marquee" | "animate-marquee-rev";
+  duration: string;
+}) {
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-8 pr-8" aria-hidden={hidden}>
-      {marqueeItems.map((item) => (
+      {items.map((item) => (
         <li key={item} className="flex items-center gap-8">
           <span className="font-display text-3xl uppercase leading-none md:text-4xl">
             {item}
@@ -22,13 +32,42 @@ export default function Marquee() {
       ))}
     </ul>
   );
-
   return (
-    <div className="overflow-hidden bg-lime py-4 text-black">
-      <div className="flex w-max animate-marquee">
+    <div
+      className={`absolute left-[-15%] top-1/2 w-[130%] -translate-y-1/2 overflow-hidden py-4 text-ink ${className}`}
+    >
+      <div
+        className={`flex w-max ${motion}`}
+        style={{ animationDuration: duration }}
+      >
         {row(false)}
         {row(true)}
       </div>
+    </div>
+  );
+}
+
+// Two crossing ribbons under the hero: orange runs right to left on top,
+// light blue runs left to right underneath.
+export default function Marquee() {
+  const reversed = [...marqueeItems].reverse();
+  return (
+    <div
+      className="relative h-[170px] overflow-hidden bg-ink md:h-[250px]"
+      aria-label="What we do"
+    >
+      <Strip
+        items={reversed}
+        motion="animate-marquee-rev"
+        duration="46s"
+        className="z-10 rotate-[3deg] bg-sky shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+      />
+      <Strip
+        items={marqueeItems}
+        motion="animate-marquee"
+        duration="38s"
+        className="z-20 -rotate-[3deg] bg-accent shadow-[0_14px_40px_rgba(0,0,0,0.55)]"
+      />
     </div>
   );
 }

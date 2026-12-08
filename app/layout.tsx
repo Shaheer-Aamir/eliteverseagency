@@ -22,23 +22,20 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: site.seoTitle, template: "%s | Shaheer Aamir" },
+  title: { default: site.seoTitle, template: "%s | Elite Verse Agency" },
   description: site.seoDescription,
-  applicationName: "Shaheer Aamir",
-  authors: [{ name: "Shaheer Aamir", url: siteUrl }],
-  creator: "Shaheer Aamir",
+  applicationName: "Elite Verse Agency",
+  authors: [{ name: "Elite Verse Agency", url: siteUrl }],
+  creator: "Elite Verse Agency",
   keywords: [
-    "Shaheer Aamir",
-    "Shaheer Aamir portfolio",
-    "Shaheer Aamir developer",
-    "software developer",
+    "Elite Verse Agency",
+    "digital agency",
+    "web design agency",
     "custom software development",
     "SaaS development",
-    "web design",
     "AI automation",
-    "workflow automation",
     "business development",
-    "remote software developer",
+    "growth marketing",
   ],
   alternates: { canonical: "/" },
   icons: {
@@ -53,16 +50,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Shaheer Aamir",
+    siteName: "Elite Verse Agency",
     title: site.seoTitle,
     description: site.seoDescription,
     locale: "en_US",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Shaheer Aamir, software developer and founder. Software Development, Web Design & AI.",
+        alt: "Elite Verse Agency. Build. Grow. Automate.",
       },
     ],
   },
@@ -70,39 +67,26 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.seoTitle,
     description: site.seoDescription,
-    images: ["/twitter-image.png"],
+    images: ["/twitter-image.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#080e19",
 };
 
-// Structured data so search engines connect the name "Shaheer Aamir" to this site and his profiles.
+// Structured data so search engines connect the agency to this site and its profiles.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: "Shaheer Aamir",
-      givenName: "Shaheer",
-      familyName: "Aamir",
+      "@type": "Organization",
+      "@id": `${siteUrl}/#org`,
+      name: "Elite Verse Agency",
       url: siteUrl,
-      image: `${siteUrl}/opengraph-image.png`,
-      jobTitle: "Software Developer and Founder",
+      logo: `${siteUrl}/logo.png`,
       description: site.seoDescription,
       email: `mailto:${site.email}`,
-      nationality: "Pakistani",
-      knowsAbout: [
-        "Software Development",
-        "SaaS Development",
-        "Web Design",
-        "AI Automation",
-        "Workflow Automation",
-        "Business Development",
-        "Growth Strategy",
-      ],
       sameAs: socials
         .filter((s) => !s.href.includes("wa.me"))
         .map((s) => s.href),
@@ -111,10 +95,10 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "Shaheer Aamir",
+      name: "Elite Verse Agency",
       description: site.seoDescription,
       inLanguage: "en",
-      publisher: { "@id": `${siteUrl}/#person` },
+      publisher: { "@id": `${siteUrl}/#org` },
     },
   ],
 };

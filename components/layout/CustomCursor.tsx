@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-// A lime ring that trails the mouse and grows over links and buttons.
+// A accent ring that trails the mouse and grows over links and buttons.
 // Only runs on devices with a real mouse.
 export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -39,7 +39,7 @@ export default function CustomCursor() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[100] size-8 rounded-full border border-lime mix-blend-difference"
+      className="pointer-events-none fixed left-0 top-0 z-[100] size-8 rounded-full border border-accent mix-blend-difference"
       style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
       animate={{ scale: active ? 1.8 : 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}

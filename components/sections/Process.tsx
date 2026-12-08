@@ -15,7 +15,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
   const card = (
     <div
       className={`rounded-[24px] border bg-ink p-6 text-paper transition-colors duration-500 md:p-8 ${
-        reached ? "border-lime/60" : "border-white/10"
+        reached ? "border-accent/60" : "border-white/10"
       }`}
     >
       <h3 className="font-display text-[clamp(1.9rem,3vw,3rem)] uppercase leading-none">
@@ -24,7 +24,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
       <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-paper/70">
         {step.text}
       </p>
-      <span className="mt-5 inline-block rounded-full bg-lime px-4 py-1.5 text-xs font-bold text-black">
+      <span className="mt-5 inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold text-black">
         {step.output}
       </span>
     </div>
@@ -39,8 +39,8 @@ function StepRow({ step, index }: { step: Step; index: number }) {
       <div className="hidden md:block">{left ? card : null}</div>
 
       <div
-        className={`relative z-10 grid size-10 place-items-center rounded-full border-2 border-black font-display text-lg transition-colors duration-500 md:size-14 md:text-2xl ${
-          reached ? "bg-lime text-black" : "bg-paper text-black/50"
+        className={`relative z-10 grid size-10 place-items-center rounded-full border-2 border-white/20 font-display text-lg transition-colors duration-500 md:size-14 md:text-2xl ${
+          reached ? "bg-accent text-black" : "bg-surface text-paper/50"
         }`}
       >
         {index + 1}
@@ -61,7 +61,7 @@ export default function Process() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   return (
-    <section id="process" className="bg-paper text-black">
+    <section id="process" className="bg-surface text-paper">
       <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-16 md:py-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <MaskReveal className="md:col-span-8">
@@ -69,19 +69,19 @@ export default function Process() {
               {process.heading}
             </h2>
           </MaskReveal>
-          <p className="max-w-[36ch] text-lg leading-relaxed text-black/70 md:col-span-4 md:justify-self-end">
+          <p className="max-w-[36ch] text-lg leading-relaxed text-paper/65 md:col-span-4 md:justify-self-end">
             {process.intro}
           </p>
         </div>
 
         <div className="relative mt-16 md:mt-24">
-          {/* Roadmap line: grey track with a black line that fills as you scroll */}
+          {/* Roadmap line: faint track with an orange line that fills as you scroll */}
           <div
             aria-hidden
-            className="absolute bottom-5 left-5 top-5 w-0.5 -translate-x-1/2 bg-black/15 md:left-1/2"
+            className="absolute bottom-5 left-5 top-5 w-0.5 -translate-x-1/2 bg-white/10 md:left-1/2"
           >
             <motion.div
-              className="h-full origin-top bg-black"
+              className="h-full origin-top bg-accent"
               style={{ scaleY: fill }}
             />
           </div>

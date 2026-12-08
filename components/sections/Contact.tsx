@@ -23,7 +23,7 @@ function validate(id: string, value: string): string {
   const v = value.trim();
   if (id === "name" && v.length < 1) return "Please tell me your name.";
   if (id === "intent" && !v) return "Pick one to continue.";
-  if (id === "message" && v.length < 5) return "Add a few words so I know how to help.";
+  if (id === "message" && v.length < 5) return "Add a few words so we know how to help.";
   if (id === "timeline" && !v) return "Pick one to continue.";
   if (id === "email" && !emailRe.test(v)) return "That email doesn't look right.";
   return "";
@@ -161,7 +161,7 @@ export default function Contact() {
       <div className="mx-auto max-w-[1600px] px-5 pb-24 pt-24 md:px-16 md:pb-32 md:pt-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <MaskReveal className="md:col-span-8">
-            <h2 className="font-display text-[clamp(3.5rem,9.5vw,9.5rem)] uppercase leading-[0.9] text-lime">
+            <h2 className="font-display text-[clamp(3.5rem,9.5vw,9.5rem)] uppercase leading-[0.9] text-accent">
               {contact.heading}
             </h2>
           </MaskReveal>
@@ -175,8 +175,8 @@ export default function Contact() {
           <div className="flex flex-col gap-8 md:col-span-4">
             <div className="flex w-fit items-center gap-2.5 rounded-full border border-white/15 py-2 pl-3 pr-4">
               <span className="relative flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping-soft rounded-full bg-lime" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-lime" />
+                <span className="absolute inline-flex size-full animate-ping-soft rounded-full bg-accent" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
               </span>
               <span className="text-xs font-semibold">{site.availability}</span>
             </div>
@@ -185,14 +185,14 @@ export default function Contact() {
               <p className="text-sm text-paper/60">Prefer a direct line?</p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-2 block break-all font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-tight transition-colors hover:text-lime"
+                className="mt-2 block break-all font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-tight transition-colors hover:text-accent"
               >
                 {site.email}
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="mt-3 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold transition-colors hover:border-lime hover:text-lime"
+                className="mt-3 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold transition-colors hover:border-accent hover:text-accent"
               >
                 {copied ? "Copied" : "Copy email"}
               </button>
@@ -205,7 +205,7 @@ export default function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-paper/80 transition-colors hover:border-lime hover:text-lime"
+                    className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-paper/80 transition-colors hover:border-accent hover:text-accent"
                   >
                     {s.label}
                   </a>
@@ -214,7 +214,7 @@ export default function Contact() {
             </ul>
 
             <p className="max-w-[32ch] text-sm leading-relaxed text-paper/50">
-              I read every message myself. No bots, no sales team.
+              Every message is read by our team. No bots, no sales scripts.
             </p>
           </div>
 
@@ -226,7 +226,7 @@ export default function Contact() {
           >
             <div className="h-1 w-full bg-white/10">
               <motion.div
-                className="h-full bg-lime"
+                className="h-full bg-accent"
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               />
@@ -240,7 +240,7 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="grid size-16 place-items-center rounded-full bg-lime text-black">
+                  <span className="grid size-16 place-items-center rounded-full bg-accent text-black">
                     <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <motion.path
                         d="M5 12.5l4.5 4.5L19 7.5"
@@ -254,13 +254,13 @@ export default function Contact() {
                     Message sent, {firstName}
                   </h3>
                   <p className="max-w-[44ch] text-lg leading-relaxed text-paper/70">
-                    Thanks for reaching out. I&apos;ll read it and reply to{" "}
+                    Thanks for reaching out. We&apos;ll read it and reply to{" "}
                     <span className="font-semibold text-paper">{answers.email}</span> soon.
                   </p>
                   <button
                     type="button"
                     onClick={reset}
-                    className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold transition-colors hover:border-lime hover:text-lime"
+                    className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold transition-colors hover:border-accent hover:text-accent"
                   >
                     Send another message
                   </button>
@@ -275,7 +275,7 @@ export default function Contact() {
                       type="button"
                       onClick={back}
                       disabled={step === 0 || status === "sending"}
-                      className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold transition-colors enabled:hover:border-lime enabled:hover:text-lime disabled:opacity-30"
+                      className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold transition-colors enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
                     >
                       Back
                     </button>
@@ -331,8 +331,8 @@ export default function Contact() {
                                       }}
                                       className={`flex items-center gap-3 rounded-2xl border px-4 py-4 text-left text-base font-semibold transition-colors ${
                                         selected
-                                          ? "border-lime bg-lime text-black"
-                                          : "border-white/20 hover:border-lime hover:text-lime"
+                                          ? "border-accent bg-accent text-black"
+                                          : "border-white/20 hover:border-accent hover:text-accent"
                                       }`}
                                     >
                                       <span
@@ -363,7 +363,7 @@ export default function Contact() {
                                   }
                                 }}
                                 aria-label={question}
-                                className="w-full resize-none border-b-2 border-white/25 bg-transparent pb-3 text-xl leading-relaxed text-paper outline-none transition-colors placeholder:text-paper/30 focus:border-lime md:text-2xl"
+                                className="w-full resize-none border-b-2 border-white/25 bg-transparent pb-3 text-xl leading-relaxed text-paper outline-none transition-colors placeholder:text-paper/30 focus:border-accent md:text-2xl"
                               />
                             ) : (
                               <input
@@ -377,7 +377,7 @@ export default function Contact() {
                                   setAnswers((a) => ({ ...a, [current.id]: e.target.value }))
                                 }
                                 aria-label={question}
-                                className="w-full border-b-2 border-white/25 bg-transparent pb-3 text-xl text-paper outline-none transition-colors placeholder:text-paper/30 focus:border-lime md:text-3xl"
+                                className="w-full border-b-2 border-white/25 bg-transparent pb-3 text-xl text-paper outline-none transition-colors placeholder:text-paper/30 focus:border-accent md:text-3xl"
                               />
                             )}
                           </div>
@@ -390,7 +390,7 @@ export default function Contact() {
                         <button
                           type="submit"
                           disabled={status === "sending"}
-                          className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-paper disabled:opacity-60"
+                          className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-paper disabled:opacity-60"
                         >
                           {step === total - 1
                             ? status === "sending"
@@ -414,7 +414,7 @@ export default function Contact() {
                         </span>
                       )}
                       {error && (
-                        <span role="alert" className="text-sm font-semibold text-lime">
+                        <span role="alert" className="text-sm font-semibold text-accent">
                           {error}
                         </span>
                       )}
@@ -423,7 +423,7 @@ export default function Contact() {
                     {status === "error" && (
                       <p role="alert" className="mt-4 text-sm leading-relaxed text-paper/80">
                         {serverError} You can also email me directly at{" "}
-                        <a className="font-semibold text-lime underline" href={`mailto:${site.email}`}>
+                        <a className="font-semibold text-accent underline" href={`mailto:${site.email}`}>
                           {site.email}
                         </a>
                         .
